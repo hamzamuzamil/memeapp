@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light: vibrant, playful, no gradients */
+    --background: 46 100% 96%; /* soft cream */
+    --foreground: 230 35% 15%; /* deep slate */
+    --card: 0 0% 100%;
+    --card-foreground: 230 35% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 230 35% 15%;
+    --primary: 14 90% 54%; /* punchy orange */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 200 90% 50%; /* vivid cyan-blue */
+    --secondary-foreground: 0 0% 100%;
+    --muted: 46 60% 88%; /* pale cream */
+    --muted-foreground: 230 15% 35%;
+    --accent: 330 85% 60%; /* playful pink */
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 75% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 46 35% 82%;
+    --input: 46 35% 82%;
+    --ring: 14 90% 54%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    /* Dark: deep playful with high-contrast accents */
+    --background: 230 35% 8%; /* deep navy/slate */
+    --foreground: 210 40% 98%;
+    --card: 230 35% 10%;
+    --card-foreground: 210 40% 98%;
+    --popover: 230 35% 10%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 14 90% 58%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 200 90% 55%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 230 25% 18%;
+    --muted-foreground: 210 15% 70%;
+    --accent: 330 85% 62%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 75% 50%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 230 25% 20%;
+    --input: 230 25% 20%;
+    --ring: 14 90% 58%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    transition: background-color 250ms ease, color 250ms ease;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-secondary/50;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-primary/50 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-primary/70;
+}
